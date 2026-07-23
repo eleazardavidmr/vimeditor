@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Paleta "dark fire red" — reservada para acentos puntuales (bordes,
+     cursor de línea activa, highlights), no para superficies grandes. */
+  --color-fire-950: #270a08;
+  --color-fire-900: #501611;
+  --color-fire-800: #78201c;
+  --color-fire-700: #a22c22;
+  --color-fire-600: #c6352e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #0d0d0d;
+}
+
+body {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+/* Evita cualquier scrollbar "extra" del contenedor raíz cuando se embebe en
+   un iframe: el único scroll debe vivir dentro del editor de Monaco. */
+* {
+  box-sizing: border-box;
+}
+
+.vim-status-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  min-width: 4ch;
+}
+
+.vim-status-bar .vim-notification {
+  margin-left: 0.5rem;
+  color: #c6352e;
+}
