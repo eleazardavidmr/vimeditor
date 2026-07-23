@@ -2,8 +2,10 @@ import { useCallback, useState } from 'react'
 import { Header } from './components/Header'
 import { TabsBar } from './components/TabsBar'
 import { EditorContainer } from './components/EditorContainer'
+import { RunPanel } from './components/RunPanel'
 import { useDebouncedEffect } from './lib/useDebouncedEffect'
 import { loadState, saveActiveTabId, saveTabs } from './lib/storage'
+import { isRunnableLanguage } from './lib/runner'
 import { LANGUAGE_EXTENSIONS, MAX_TABS } from './constants'
 import type { EditorTab, LanguageId } from './types'
 
@@ -12,6 +14,8 @@ const initialState = loadState()
 export default function App() {
   const [tabs, setTabs] = useState<EditorTab[]>(initialState.tabs)
   const [activeTabId, setActiveTabId] = useState<string>(initialState.activeTabId)
+  const [isRunPanelOpen, setIsRunPanelOpen] = useState(false)
+  const [runToken, setRunToken] = useState(0)
 
   const activeTab = tabs.find((tab) => tab.id === activeTabId) ?? tabs[0]
 
@@ -90,6 +94,15 @@ export default function App() {
     setTabs((prev) => prev.map((tab) => (tab.id === id ? { ...tab, name } : tab)))
   }
 
+  function handleRun() {
+    setIsRunPanelOpen(true)
+    setRunToken((token) => token + 1)
+  }
+
+  function handleCloseRunPanel() {
+    setIsRunPanelOpen(false)
+  }
+
   if (!activeTab) {
     return null
   }
@@ -100,6 +113,8 @@ export default function App() {
         language={activeTab.language}
         onLanguageChange={handleLanguageChange}
         onClear={handleClear}
+        onRun={handleRun}
+        canRun={isRunnableLanguage(activeTab.language)}
       />
 
       <TabsBar
@@ -111,13 +126,26 @@ export default function App() {
         onRename={handleRenameTab}
       />
 
-      <EditorContainer
-        key={activeTab.id}
-        initialContent={activeTab.content}
-        language={activeTab.language}
-        onContentChange={handleContentChange}
-        onSave={handleSave}
-      />
+      <div className="flex min-h-0 flex-1 flex-col">
+        <EditorContainer
+          key={activeTab.id}
+          initialContent={activeTab.content}
+          language={activeTab.language}
+          onContentChange={handleContentChange}
+          onSave={handleSave}
+          onRun={handleRun}
+        />
+
+        {isRunPanelOpen && (
+          <RunPanel
+            key={activeTab.id}
+            code={activeTab.content}
+            language={activeTab.language}
+            runToken={runToken}
+            onClose={handleCloseRunPanel}
+          />
+        )}
+      </div>
     </div>
   )
 }

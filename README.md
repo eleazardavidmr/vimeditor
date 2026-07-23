@@ -27,6 +27,10 @@ npm run preview  # sirve ./dist localmente para probar el build de producción
 - Tabs de archivos (hasta 6), con crear / cerrar / renombrar (doble click).
 - `Ctrl+S` / `Cmd+S` y `:w` disparan el mismo guardado forzado en `localStorage` (sin diálogo nativo del navegador).
 - Tema oscuro con acentos puntuales en paleta "dark fire red".
+- **Run (▶ / `Ctrl+Enter`)**: ejecuta JavaScript, TypeScript o HTML dentro de un `<iframe sandbox="allow-scripts">` aislado (sin acceso al DOM/localStorage de la app). Un panel inferior tipo VSCode muestra:
+  - Para **JS/TS**: la consola (`console.log/info/warn/error`, errores no capturados y promesas rechazadas), con TypeScript transpilado en el momento (`typescript.transpileModule`, cargado en un chunk separado solo cuando se usa).
+  - Para **HTML**: el preview visual renderizado (con su propio `<style>`/`<script>` inline funcionando) + la consola de ese mismo documento.
+  - Python, JSON, CSS suelto, Markdown y Bash no son ejecutables en el navegador sin un runtime adicional (WASM tipo Pyodide, o un backend), así que el botón Run queda deshabilitado para esos lenguajes.
 
 ## Despliegue
 

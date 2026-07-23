@@ -13,6 +13,7 @@ interface EditorContainerProps {
   language: LanguageId
   onContentChange: (content: string) => void
   onSave: () => void
+  onRun: () => void
 }
 
 export function EditorContainer({
@@ -20,6 +21,7 @@ export function EditorContainer({
   language,
   onContentChange,
   onSave,
+  onRun,
 }: EditorContainerProps) {
   const statusBarRef = useRef<HTMLDivElement>(null)
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null)
@@ -33,10 +35,12 @@ export function EditorContainer({
   // las reglas de refs de react-hooks.
   const onContentChangeRef = useRef(onContentChange)
   const onSaveRef = useRef(onSave)
+  const onRunRef = useRef(onRun)
   useEffect(() => {
     onContentChangeRef.current = onContentChange
     onSaveRef.current = onSave
-  }, [onContentChange, onSave])
+    onRunRef.current = onRun
+  }, [onContentChange, onSave, onRun])
 
   // Referencia estable (misma identidad durante todo el ciclo de vida del
   // componente) para poder registrar y luego desregistrar exactamente el
@@ -75,6 +79,10 @@ export function EditorContainer({
 
     editor.addCommand(monacoInstance.KeyMod.CtrlCmd | monacoInstance.KeyCode.KeyS, () => {
       onSaveRef.current()
+    })
+
+    editor.addCommand(monacoInstance.KeyMod.CtrlCmd | monacoInstance.KeyCode.Enter, () => {
+      onRunRef.current()
     })
 
     editor.onDidChangeModelContent(() => {

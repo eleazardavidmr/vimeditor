@@ -5,9 +5,11 @@ interface HeaderProps {
   language: LanguageId
   onLanguageChange: (language: LanguageId) => void
   onClear: () => void
+  onRun: () => void
+  canRun: boolean
 }
 
-export function Header({ language, onLanguageChange, onClear }: HeaderProps) {
+export function Header({ language, onLanguageChange, onClear, onRun, canRun }: HeaderProps) {
   return (
     <header className="flex h-10 shrink-0 items-center justify-between border-b border-[#501611]/70 bg-[#0d0d0d] px-3">
       <div className="flex items-center gap-2 select-none">
@@ -18,7 +20,18 @@ export function Header({ language, onLanguageChange, onClear }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onRun}
+          disabled={!canRun}
+          title={canRun ? 'Ejecutar (Ctrl+Enter)' : 'Este lenguaje no se puede ejecutar'}
+          className="flex cursor-pointer items-center gap-1.5 rounded-md border border-[#78201C] bg-[#270A08] px-2.5 py-1.5 text-xs font-medium text-neutral-200 transition-colors hover:bg-[#501611] disabled:cursor-not-allowed disabled:border-neutral-800 disabled:bg-neutral-900 disabled:text-neutral-600"
+        >
+          <span aria-hidden="true">▶</span> Run
+        </button>
+
         <LanguageSelector value={language} onChange={onLanguageChange} />
+
         <button
           type="button"
           onClick={onClear}

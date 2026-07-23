@@ -21,3 +21,12 @@ export interface EditorTab {
   language: LanguageId
   content: string
 }
+
+export type ConsoleLevel = 'log' | 'info' | 'warn' | 'error' | 'debug'
+
+/** Una línea capturada del panel de Output/Console del runner. */
+export interface ConsoleMessage {
+  id: string
+  level: ConsoleLevel
+  text: string
+}
